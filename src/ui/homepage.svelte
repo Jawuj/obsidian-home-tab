@@ -162,7 +162,8 @@
     {/if}
     
     <SearchBar {HomeTabSearchBar} embedded={embeddedView ? true : false}
-        calendarButtonInBookmarks={pluginSettings.calendarButtonInBookmarks}/>
+        calendarButtonInBookmarks={pluginSettings.calendarButtonInBookmarks}
+        glassStyle={pluginSettings.searchBarStyle === 'glass'}/>
 
     {#if isbookmarkedPluginEnabled && bookmarkedFileList && renderbookmarkedFiles}
         <BookmarkedFiles bookmarkedFiles={bookmarkedFileList} {view} {pluginSettings}

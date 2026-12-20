@@ -1,5 +1,7 @@
 import esbuild from "esbuild";
 import process from "process";
+import path from "path";
+import { existsSync } from "fs";
 import builtins from 'builtin-modules'
 
 import esbuildSvelte from "esbuild-svelte";
@@ -13,6 +15,19 @@ if you want to view the source, please visit the github repository of this plugi
 `;
 
 const prod = (process.argv[2] === 'production');
+const outputFile = process.env.HOMEDVD_BUILD_OUT || (prod ? 'main.js' : '../developmentVault/.obsidian/plugins/home-tab/main.js');
+const srcAliasPlugin = {
+    name: 'src-alias',
+    setup(build) {
+        build.onResolve({ filter: /^src\// }, args => {
+            const relativePath = args.path.slice(4);
+            const basePath = path.resolve('src', relativePath);
+            const candidates = [basePath, `${basePath}.ts`, `${basePath}.js`, `${basePath}.svelte`, path.join(basePath, 'index.ts')];
+            const resolvedPath = candidates.find(candidate => existsSync(candidate));
+            return resolvedPath ? { path: resolvedPath } : null;
+        });
+    },
+};
 
 esbuild.build({
 	banner: {
@@ -41,11 +56,12 @@ esbuild.build({
 	logLevel: "info",
 	sourcemap: prod ? false : 'inline',
 	treeShaking: true,
-	outfile: prod ? 'main.js' : '../developmentVault/.obsidian/plugins/home-tab/main.js',
+	outfile: outputFile,
 	loader: {
 		'.css': 'text',
 	},
 	plugins: [
+		srcAliasPlugin,
 		esbuildSvelte({
 		  compilerOptions: { css: true },
 		  preprocess: sveltePreprocess(),

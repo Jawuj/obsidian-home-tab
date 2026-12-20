@@ -116,3 +116,117 @@
 .setting-item-info.ultra-compressed{
     width: 20%;
 }
+
+/* HomeDVD Liquid Glass search bar (opt-in from plugin settings). */
+body.homedvd-searchbar-glass .home-tab-searchbar {
+    background: rgba(0, 0, 0, 0.20) !important;
+    border: 1px solid rgba(255, 255, 255, 0.045) !important;
+    border-radius: 999px;
+    -webkit-backdrop-filter: blur(24px) saturate(108%);
+    backdrop-filter: blur(24px) saturate(108%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025),
+                0 8px 24px rgba(0, 0, 0, 0.18);
+    transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+body.homedvd-searchbar-glass .home-tab-searchbar:focus-within {
+    background: rgba(0, 0, 0, 0.26) !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+body.homedvd-searchbar-glass .home-tab-searchbar.is-active {
+    border-radius: 22px 22px 0 0;
+    border-bottom-color: transparent !important;
+}
+
+body.homedvd-searchbar-glass .home-tab-searchbar > .home-tab-suggestion-container,
+body.homedvd-searchbar-glass .home-tab-suggestion-container {
+    background: rgba(0, 0, 0, 0.32) !important;
+    border: 1px solid rgba(255, 255, 255, 0.045) !important;
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(26px) saturate(108%);
+    backdrop-filter: blur(26px) saturate(108%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02),
+                0 14px 36px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+}
+
+body.homedvd-searchbar-glass .home-tab-searchbar.is-active > .home-tab-suggestion-container {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-top-color: rgba(255, 255, 255, 0.015) !important;
+}
+
+body.homedvd-searchbar-glass .home-tab-suggestion-container .suggestion.is-selected {
+    background: rgba(0, 0, 0, 0.22) !important;
+    color: var(--text-normal) !important;
+    border-radius: 12px;
+}
+
+body.homedvd-searchbar-glass .home-tab-suggestion-container .suggestion.is-selected * {
+    color: inherit;
+}
+
+body.homedvd-searchbar-glass .home-tab-suggestion-container .suggestion {
+    margin-inline: 6px;
+    width: calc(100% - 12px);
+    border-radius: 12px;
+}
+
+@media (max-width: 700px) {
+    body.homedvd-searchbar-glass .home-tab-searchbar {
+        -webkit-backdrop-filter: blur(28px) saturate(108%);
+        backdrop-filter: blur(28px) saturate(108%);
+    }
+
+    body.homedvd-searchbar-glass .home-tab-suggestion-container {
+        background: rgba(0, 0, 0, 0.24) !important;
+        -webkit-backdrop-filter: blur(30px) saturate(108%);
+        backdrop-filter: blur(30px) saturate(108%);
+    }
+}
+/* Force real backdrop blur for HomeDVD's translucent search glass, including iOS WKWebView. */
+body.homedvd-searchbar-glass .home-tab-searchbar,
+body.homedvd-searchbar-glass .home-tab-suggestion-container {
+    -webkit-backdrop-filter: blur(32px) saturate(108%) !important;
+    backdrop-filter: blur(32px) saturate(108%) !important;
+}
+
+@media (max-width: 700px) {
+    body.homedvd-searchbar-glass .home-tab-searchbar,
+    body.homedvd-searchbar-glass .home-tab-suggestion-container {
+        -webkit-backdrop-filter: blur(36px) saturate(108%) !important;
+        backdrop-filter: blur(36px) saturate(108%) !important;
+    }
+}
+/* Bind Glass styling to the rendered HomeDVD elements as well as the body setting class. */
+.home-tab-searchbar.glass {
+    background: rgba(0, 0, 0, 0.20) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(108%) !important;
+    backdrop-filter: blur(24px) saturate(108%) !important;
+}
+
+.home-tab-suggestion-container.homedvd-glass {
+    background: rgba(0, 0, 0, 0.32) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(108%) !important;
+    backdrop-filter: blur(32px) saturate(108%) !important;
+}
+
+@media (max-width: 700px) {
+    .home-tab-searchbar.glass {
+        -webkit-backdrop-filter: blur(28px) saturate(108%) !important;
+        backdrop-filter: blur(28px) saturate(108%) !important;
+    }
+
+    .home-tab-suggestion-container.homedvd-glass {
+        -webkit-backdrop-filter: blur(36px) saturate(108%) !important;
+        backdrop-filter: blur(36px) saturate(108%) !important;
+    }
+}
+/* The popup is a child of the search field. Remove the field's backdrop root while it is open
+   so the popup can blur the note behind it instead of blurring only the field itself. */
+.home-tab-searchbar.glass.is-active,
+body.homedvd-searchbar-glass .home-tab-searchbar.is-active {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}

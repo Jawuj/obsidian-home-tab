@@ -8,6 +8,7 @@
     export let HomeTabSearchBar: HomeTabSearchBar
     export let embedded: boolean = false
     export let calendarButtonInBookmarks: boolean = false
+    export let glassStyle: boolean = false
     const searchBarEl = HomeTabSearchBar.searchBarEl
     const activeExtEl = HomeTabSearchBar.activeExtEl
     const container = HomeTabSearchBar.suggestionContainerEl
@@ -45,6 +46,7 @@
     class:calendar-in-bookmarks={calendarButtonInBookmarks}>
     <div class="home-tab-searchbar"
         class:embedded={embedded}
+        class:glass={glassStyle}
         bind:this={$container}>
         <div class='nav-file-tag home-tab-suggestion-file-tag hide' bind:this={$activeExtEl}></div>
         <input type="search" spellcheck="false" placeholder="Type to start search..." bind:value={inputValue} bind:this={$searchBarEl}

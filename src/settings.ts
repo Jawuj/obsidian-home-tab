@@ -14,6 +14,7 @@ type ColorChoices = 'default' | 'accentColor' | 'custom'
 type LogoChoiches = 'default' | 'imagePath' | 'imageLink' | 'lucideIcon' | 'oldLogo' | 'none'
 type FontChoiches = 'interfaceFont' | 'textFont' | 'monospaceFont' | 'custom'
 type BookmarkLayout = 'grid' | 'invertedPyramid'
+type SearchBarStyle = 'classic' | 'glass'
 
 interface ObjectKeys {
     [key: string]: any
@@ -54,6 +55,7 @@ export interface HomeTabSettings extends ObjectKeys{
     selectionHighlight: ColorChoices
     showShortcuts: boolean
     searchSuggestionBackdropBlur: boolean
+    searchBarStyle: SearchBarStyle
     markdownOnly: boolean
     unresolvedLinks: boolean
     recentFilesStore: recentFileStore[]
@@ -95,6 +97,7 @@ export const DEFAULT_SETTINGS: HomeTabSettings = {
     selectionHighlight: 'default',
     showShortcuts: true,
     searchSuggestionBackdropBlur: true,
+    searchBarStyle: 'classic',
     markdownOnly: false,
     unresolvedLinks: false,
     recentFilesStore: [],
@@ -146,6 +149,19 @@ export class HomeTabSettingTab extends PluginSettingTab{
         }
 
 		containerEl.createEl('h2', {text: 'Search settings'});
+        new Setting(containerEl)
+            .setName('Search bar style')
+            .setDesc('Choose the original appearance or a neutral Liquid Glass surface.')
+            .addDropdown(dropdown => dropdown
+                .addOption('classic', 'Classic')
+                .addOption('glass', 'Liquid Glass')
+                .setValue(this.plugin.settings.searchBarStyle)
+                .onChange(async value => {
+                    this.plugin.settings.searchBarStyle = value as SearchBarStyle
+                    this.plugin.applySearchBarStyle()
+                    this.plugin.refreshOpenViews()
+                    await this.plugin.saveSettings()
+                }))
         if(this.plugin.app.plugins?.getPlugin?.('omnisearch')){
             new Setting(containerEl)
                 .setName('Use Omnisearch')

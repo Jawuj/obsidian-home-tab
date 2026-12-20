@@ -75,6 +75,8 @@ export default class HomeTab extends Plugin {
 		console.log('Loading home-tab plugin')
 		
 		await this.loadSettings();
+		this.applySearchBarStyle()
+		this.register(() => document.body.classList.remove('homedvd-searchbar-glass'));
 		this.addSettingTab(new HomeTabSettingTab(this.app, this))
 		this.registerView(VIEW_TYPE, (leaf) => new HomeTabView(leaf, this));		
 
@@ -152,6 +154,9 @@ export default class HomeTab extends Plugin {
 		this.bookmarkedFileManager.unload()
 	}
 
+	applySearchBarStyle(): void {
+		document.body.classList.toggle('homedvd-searchbar-glass', this.settings.searchBarStyle === 'glass')
+	}
 	async loadSettings(): Promise<void> {
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData())
 	}
